@@ -6,7 +6,7 @@
     <title>Paintscape Atelier</title>
     <meta
       name="description"
-      content="Local watercolor deconstruction workspace with layered SVG controls and Gemini-powered analysis."
+      content="Local watercolor deconstruction workspace with layered SVG controls and server-assisted layer study analysis."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
-    <script defer src="./app.js"></script>
+    <script type="module" defer src="./app.js"></script>
   </head>
   <body>
     <svg
@@ -46,7 +46,7 @@
     <div class="app-frame">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="#" class="brand-link" aria-label="Folio home">
+          <a href="#" class="brand-link" aria-label="Paintscape workspace">
             <span class="brand-icon">
               <svg viewBox="0 0 40 40" aria-hidden="true">
                 <path
@@ -82,149 +82,134 @@
                 />
               </svg>
             </span>
-            <span class="brand-name">Folio</span>
+            <span class="brand-name">Paintscape</span>
           </a>
 
-          <nav class="topbar-nav" aria-label="Main navigation">
-            <a href="#" class="nav-link is-active">
-              <span class="nav-icon" data-icon="layoutDashboard"></span>
-              <span>Workspace</span>
-            </a>
-            <a href="./landing-page.html" class="nav-link">
-              <span class="nav-icon" data-icon="folderOpen"></span>
-              <span>Landing Page</span>
-            </a>
-            <a href="#" class="nav-link">
-              <span class="nav-icon" data-icon="bookText"></span>
-              <span>Documentation</span>
-            </a>
-          </nav>
+          <div class="topbar-summary" aria-live="polite">
+            <span class="topbar-summary-label">Active study</span>
+            <strong id="topbarStudyTitle">Winter Study #04</strong>
+            <span id="topbarSummaryMeta">Studio demo · Ready for upload</span>
+          </div>
 
           <div class="topbar-actions">
+            <a href="./landing-page.html" class="nav-link nav-link--ghost">
+              <span class="nav-icon" data-icon="folderOpen"></span>
+              <span>Landing</span>
+            </a>
             <button class="nav-link nav-link--ghost settings-link" id="demoButton" type="button">
               <span class="nav-icon" data-icon="image"></span>
               <span>Load Demo</span>
             </button>
-            <a href="#" class="nav-link nav-link--ghost settings-link">
-              <span class="nav-icon" data-icon="settings"></span>
-              <span>Settings</span>
-            </a>
+            <button
+              class="nav-link nav-link--ghost settings-link"
+              id="uploadPhotoButton"
+              type="button"
+            >
+              <span class="nav-icon" data-icon="image"></span>
+              <span>Upload Photo</span>
+            </button>
+            <button
+              class="nav-link nav-link--ghost settings-link"
+              id="headerToggleButton"
+              type="button"
+              aria-expanded="true"
+              aria-controls="workspaceControls"
+            >
+              <span class="nav-icon" data-icon="sliders"></span>
+              <span id="headerToggleLabel">Collapse Controls</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-drawer" id="workspaceControls">
+          <div class="topbar-drawer-inner">
+            <div class="drawer-copy">
+              <p class="mono-label">Session Controls</p>
+              <p class="drawer-description">
+                Capture a reference, set paper scale, refresh the analysis, and only export once
+                the layer map is real.
+              </p>
+            </div>
+
+            <div class="drawer-controls">
+              <label class="control-stack" for="paperPreset">
+                <span class="control-label">Paper Scale</span>
+                <select class="paper-select" id="paperPreset">
+                  <option value="letter-portrait">Letter Portrait · 8.5 × 11 in</option>
+                  <option value="letter-landscape">Letter Landscape · 11 × 8.5 in</option>
+                  <option value="a4-portrait">A4 Portrait · 210 × 297 mm</option>
+                  <option value="a4-landscape">A4 Landscape · 297 × 210 mm</option>
+                  <option value="square-study">Square Study · 10 × 10 in</option>
+                </select>
+              </label>
+
+              <input
+                id="sourceInput"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+              />
+
+              <label class="control-stack export-stack" for="exportFormat">
+                <span class="control-label">Save As</span>
+                <select class="paper-select export-select" id="exportFormat">
+                  <option value="svg">SVG</option>
+                  <option value="png">PNG</option>
+                  <option value="jpeg">JPEG</option>
+                </select>
+              </label>
+
+              <button class="action-pill action-pill--primary" id="exportButton" type="button">
+                <span class="pill-icon" data-icon="download"></span>
+                <span>Save File</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
       <main class="main-shell">
-        <section class="hero">
-          <div class="hero-copy">
-            <p class="mono-label">Deconstruction Workspace</p>
-            <h1 id="studyTitle">Winter Study #04</h1>
-            <p class="hero-description" id="studyDescription">
-              Transform unstructured watercolor compositions into precise, layered vector
-              intelligence. Hover over the structural layers to begin.
-            </p>
-            <div class="hero-status">
-              <span class="status-chip" id="referenceMode">Demo reference</span>
-              <span class="status-chip" id="engineStatus">Local preview</span>
-              <span class="status-detail" id="referenceMeta">Botanical branch · 800 × 600</span>
-            </div>
-            <section class="workflow-card" aria-label="Processing workflow">
-              <div class="workflow-head">
-                <p class="workflow-label">Pipeline</p>
-                <span class="workflow-health" id="workflowHealth">Checking local engine...</span>
-              </div>
-              <div class="workflow-steps">
-                <article class="workflow-step is-active" id="workflowStepUpload">
-                  <span class="workflow-step-index">01</span>
-                  <div>
-                    <h2>Upload a reference</h2>
-                    <p>Choose a photo or painting to seed the workspace.</p>
-                  </div>
-                </article>
-                <article class="workflow-step" id="workflowStepLocal">
-                  <span class="workflow-step-index">02</span>
-                  <div>
-                    <h2>Local readback</h2>
-                    <p>Paintscape extracts a quick palette and prepares the study.</p>
-                  </div>
-                </article>
-                <article class="workflow-step" id="workflowStepGemini">
-                  <span class="workflow-step-index">03</span>
-                  <div>
-                    <h2>Gemini pass</h2>
-                    <p>Structured notes and refined layer language appear here.</p>
-                  </div>
-                </article>
-              </div>
-              <p class="workflow-copy" id="workflowCopy">
-                Upload a reference to replace the demo specimen and start the analysis flow.
-              </p>
-              <code class="workflow-command" id="workflowCommand" hidden></code>
-            </section>
-          </div>
-
-          <div class="hero-actions">
-            <label class="control-stack" for="paperPreset">
-              <span class="control-label">Paper Scale</span>
-              <select class="paper-select" id="paperPreset">
-                <option value="letter-portrait">Letter Portrait · 8.5 × 11 in</option>
-                <option value="letter-landscape">Letter Landscape · 11 × 8.5 in</option>
-                <option value="a4-portrait">A4 Portrait · 210 × 297 mm</option>
-                <option value="a4-landscape">A4 Landscape · 297 × 210 mm</option>
-                <option value="square-study">Square Study · 10 × 10 in</option>
-              </select>
-            </label>
-            <label class="action-pill action-pill--secondary upload-pill" for="sourceInput">
-              <span class="pill-icon" data-icon="image"></span>
-              <span>Upload + Analyze</span>
-              <input
-                id="sourceInput"
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-              />
-            </label>
-            <button class="action-pill action-pill--secondary" id="toggleReferenceButton" type="button">
-              <span class="pill-icon" id="toggleReferenceIcon" data-icon="eye"></span>
-              <span id="toggleReferenceLabel">Hide Reference</span>
-            </button>
-            <button class="action-pill action-pill--secondary" id="exportSvgButton" type="button">
-              <span class="pill-icon" data-icon="download"></span>
-              <span>Export Data</span>
-            </button>
-            <button class="action-pill action-pill--primary" id="exportJsonButton" type="button">
-              <span class="pill-icon" data-icon="bookmark"></span>
-              <span>Save to Folio</span>
-            </button>
-          </div>
-        </section>
-
         <section class="workspace-layout">
           <div class="canvas-card">
             <div class="canvas-card-inner" id="workspaceCanvas"></div>
           </div>
 
-          <aside class="inspector-card">
-            <div class="inspector-tabs" role="tablist" aria-label="Inspector views">
+          <aside class="inspector-card" id="inspectorCard">
+            <div class="inspector-head">
+              <div class="inspector-tabs" role="tablist" aria-label="Inspector views">
+                <button
+                  class="inspector-tab is-active"
+                  id="structureTab"
+                  type="button"
+                  data-tab="structure"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="pill-icon" data-icon="layers"></span>
+                  <span>Structure</span>
+                </button>
+                <button
+                  class="inspector-tab"
+                  id="analysisTab"
+                  type="button"
+                  data-tab="analysis"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="pill-icon" data-icon="bookOpen"></span>
+                  <span>Analysis</span>
+                </button>
+              </div>
+
               <button
-                class="inspector-tab is-active"
-                id="structureTab"
+                class="inspector-toggle"
+                id="inspectorToggleButton"
                 type="button"
-                data-tab="structure"
-                role="tab"
-                aria-selected="true"
+                aria-expanded="true"
+                aria-controls="structurePane analysisPane"
               >
-                <span class="pill-icon" data-icon="layers"></span>
-                <span>Structure</span>
-              </button>
-              <button
-                class="inspector-tab"
-                id="analysisTab"
-                type="button"
-                data-tab="analysis"
-                role="tab"
-                aria-selected="false"
-              >
-                <span class="pill-icon" data-icon="bookOpen"></span>
-                <span>Analysis</span>
+                <span class="pill-icon" data-icon="sliders"></span>
+                <span id="inspectorToggleLabel">Collapse Sidebar</span>
               </button>
             </div>
 

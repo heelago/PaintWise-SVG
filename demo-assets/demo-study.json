@@ -1,0 +1,202 @@
+{
+  "title": "Reflection Clouds",
+  "summary": "Paintscape translated the structural inventory into layered SVG study data.",
+  "canvas": {
+    "width": 1000,
+    "height": 1501,
+    "background": "#FFFEFE",
+    "defs": "<linearGradient id=\"skyGradientTop\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"750.5\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#303A4A\"/><stop offset=\"50%\" stop-color=\"#506880\"/><stop offset=\"100%\" stop-color=\"#80A0C0\"/></linearGradient><linearGradient id=\"skyGradientBottom\" x1=\"0\" y1=\"1501\" x2=\"0\" y2=\"750.5\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#80A0C0\"/><stop offset=\"50%\" stop-color=\"#506880\"/><stop offset=\"100%\" stop-color=\"#303A4A\"/></linearGradient>"
+  },
+  "palette": [
+    {
+      "hex": "#F5EBE9",
+      "name": "Cold Press Rose",
+      "usage": "Paper base"
+    },
+    {
+      "hex": "#F0E3E0",
+      "name": "Atmospheric Wash",
+      "usage": "Flooded bloom"
+    },
+    {
+      "hex": "#EADFDD",
+      "name": "Magnolia Horizon",
+      "usage": "Mid-value mist"
+    },
+    {
+      "hex": "#B88A82",
+      "name": "Branch Anchor",
+      "usage": "Primary form"
+    },
+    {
+      "hex": "#4A3C39",
+      "name": "Ink Brown",
+      "usage": "Dry details"
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "order": 1,
+      "name": "Sky Background (Top)",
+      "type": "wash",
+      "paintStep": "Apply a wet-on-wet wash using a large flat brush (size 1-2 inch). Start with a dilute mix of Indigo and Neutral Tint at the top, blending smoothly into Cerulean Blue and then a very dilute Ultramarine Blue towards the horizon line. Keep the wash even and fluid.",
+      "description": "The upper sky area, transitioning from dark blue/grey at the very top to a lighter blue towards the reflection line.",
+      "color": "#303A4A",
+      "opacity": 0.72,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<rect x=\"0\" y=\"0\" width=\"1000\" height=\"750.5\" fill=\"url(#skyGradientTop)\" />"
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "name": "Sky Background (Bottom Reflection)",
+      "type": "volume",
+      "paintStep": "For the reflection, use the same pigments but reverse the gradient application. Start with dilute Ultramarine Blue at the bottom, blending into Cerulean Blue and then a slightly darker mix of Indigo and Neutral Tint towards the reflection line. Maintain a fluid, slightly blurred effect to suggest water.",
+      "description": "The reflected sky area, mirroring the top but with an inverted gradient, representing the water's surface.",
+      "color": "#80A0C0",
+      "opacity": 0.62,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<rect x=\"0\" y=\"750.5\" width=\"1000\" height=\"750.5\" fill=\"url(#skyGradientBottom)\" />"
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "name": "Cloud Base (Cool Tones)",
+      "type": "wash",
+      "paintStep": "Using a soft round brush (size 12-16), apply a very dilute wash of Payne's Gray or a mix of Ultramarine Blue and a touch of Burnt Sienna. Work wet-on-wet to create soft, undefined edges for the main cloud body, allowing it to blend with the sky.",
+      "description": "The underlying, cooler-toned mass of the clouds, forming their general shape.",
+      "color": "#A0B0C0",
+      "opacity": 0.72,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<path d=\"M0 450 Q100 350 200 380 T300 300 Q400 250 500 350 T600 450 Q700 550 800 500 T900 600 Q1000 650 1000 750.5 L0 750.5 Z\" fill=\"#A0B0C0\" /><path d=\"M0 1051 Q100 1151 200 1121 T300 1201 Q400 1251 500 1151 T600 1051 Q700 951 800 1001 T900 901 Q1000 851 1000 750.5 L0 750.5 Z\" fill=\"#A0B0C0\" />"
+    },
+    {
+      "id": 4,
+      "order": 4,
+      "name": "Cloud Mid-tones (Warm Tones)",
+      "type": "volume",
+      "paintStep": "Switch to a slightly less dilute wash of Yellow Ochre and a touch of Light Red. Apply wet-on-damp with a round brush (size 8-10) to build up the sunlit areas, allowing some soft blending with the base layer while creating more defined cloud forms.",
+      "description": "Warmer, more defined shapes within the clouds, indicating areas catching the sun's light.",
+      "color": "#E0C0A0",
+      "opacity": 0.62,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<path d=\"M50 480 Q150 380 250 410 T350 330 Q450 280 550 380 T650 480 Q750 580 850 530 T950 630 L950 750.5 L50 750.5 Z\" fill=\"#E0C0A0\" /><path d=\"M50 1021 Q150 1121 250 1091 T350 1171 Q450 1221 550 1121 T650 1021 Q750 921 850 971 T950 871 L950 750.5 L50 750.5 Z\" fill=\"#E0C0A0\" />"
+    },
+    {
+      "id": 5,
+      "order": 5,
+      "name": "Cloud Highlights (Brightest)",
+      "type": "volume",
+      "paintStep": "Using a small round brush (size 4-6) and a thicker, less diluted mix of Titanium White (gouache) or a very light Cadmium Yellow Pale, apply dry-brush strokes or precise touches to create crisp, bright highlights on the cloud edges facing the light source.",
+      "description": "The brightest, most illuminated edges and peaks of the clouds, showing direct sunlight.",
+      "color": "#FFF0D0",
+      "opacity": 0.62,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<path d=\"M100 500 Q200 400 300 430 T400 350 Q500 300 600 400 T700 500 Q800 600 900 550 L900 750.5 L100 750.5 Z\" fill=\"#FFF0D0\" /><path d=\"M100 1001 Q200 1101 300 1071 T400 1151 Q500 1201 600 1101 T700 1001 Q800 901 900 951 L900 750.5 L100 750.5 Z\" fill=\"#FFF0D0\" />"
+    },
+    {
+      "id": 6,
+      "order": 6,
+      "name": "Building Base",
+      "type": "wash",
+      "paintStep": "Apply a flat wash of a neutral gray (e.g., a mix of Burnt Umber and Ultramarine Blue) with a medium flat brush (size 10-14). Ensure clean, straight edges for the building's form. For the reflection, use slightly more water to soften the edges.",
+      "description": "The main, neutral-toned structure of the building, including its reflection.",
+      "color": "#B0A090",
+      "opacity": 0.72,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<path d=\"M300 750.5 L300 550 L350 550 L350 500 L950 500 L950 750.5 Z\" fill=\"#B0A090\" /><path d=\"M300 750.5 L300 951 L350 951 L350 1001 L950 1001 L950 750.5 Z\" fill=\"#B0A090\" />"
+    },
+    {
+      "id": 7,
+      "order": 7,
+      "name": "Building Details & Shadows",
+      "type": "geometry",
+      "paintStep": "Use a smaller flat brush (size 6-8) or a liner brush (size 2-4) with a darker, less diluted mix of the neutral gray (e.g., Payne's Gray or Sepia). Paint precise lines for windows, ledges, and shadowed areas. For the warm highlights, use a dilute wash of Raw Sienna.",
+      "description": "Windows, rooflines, and darker architectural features, including their reflections.",
+      "color": "#807060",
+      "opacity": 0.88,
+      "blend": "normal",
+      "visible": true,
+      "markup": "<rect x=\"370\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"450\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"530\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"610\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"690\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"770\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"850\" y=\"580\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"370\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"450\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"530\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"610\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"690\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"770\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><rect x=\"850\" y=\"921\" width=\"60\" height=\"40\" fill=\"#807060\" /><path d=\"M350 500 L350 510 L950 510 L950 500 Z\" fill=\"#D0B090\" /><path d=\"M350 1001 L350 991 L950 991 L950 1001 Z\" fill=\"#D0B090\" />"
+    },
+    {
+      "id": 8,
+      "order": 8,
+      "name": "Light Pole & Structure",
+      "type": "detail",
+      "paintStep": "Using a fine liner brush (size 0-2) and undiluted Lamp Black or Neutral Tint, paint the pole and its crossbars with confident, straight strokes. Ensure the lines are crisp against the sky. For the reflection, use slightly less pressure and a touch more water to soften the edges.",
+      "description": "The tall mast with its lights and support structures, including its reflection.",
+      "color": "#202020",
+      "opacity": 0.82,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<rect x=\"245\" y=\"300\" width=\"10\" height=\"450.5\" fill=\"#202020\" /><rect x=\"245\" y=\"750.5\" width=\"10\" height=\"450.5\" fill=\"#202020\" /><path d=\"M250 300 L220 310 L220 320 L250 310 Z\" fill=\"#202020\" /><path d=\"M250 300 L280 310 L280 320 L250 310 Z\" fill=\"#202020\" /><path d=\"M250 1201 L220 1191 L220 1181 L250 1191 Z\" fill=\"#202020\" /><path d=\"M250 1201 L280 1191 L280 1181 L250 1191 Z\" fill=\"#202020\" />"
+    },
+    {
+      "id": 9,
+      "order": 9,
+      "name": "Reflection Line",
+      "type": "volume",
+      "paintStep": "Using a flat brush (size 10-12) and a concentrated mix of Neutral Tint or Indigo, paint a crisp, straight line across the canvas at the exact midpoint. This defines the water's edge and the boundary of the reflection.",
+      "description": "The sharp horizontal line separating the actual scene from its reflection, representing the wet surface.",
+      "color": "#404040",
+      "opacity": 0.62,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<rect x=\"0\" y=\"748\" width=\"1000\" height=\"5\" fill=\"#404040\" />"
+    },
+    {
+      "id": 10,
+      "order": 10,
+      "name": "Birds & Small Dark Details",
+      "type": "detail",
+      "paintStep": "With a very fine liner brush (size 00) and undiluted Lamp Black, create small, quick 'M' or 'V' shapes for the birds. Keep them sparse and varied in size and position for a natural look. For reflections, use a slightly lighter, more dilute stroke directly below each bird.",
+      "description": "Tiny dark shapes of birds flying in the sky and their reflections in the water.",
+      "color": "#202020",
+      "opacity": 0.82,
+      "blend": "multiply",
+      "visible": true,
+      "markup": "<path d=\"M150 400 L160 390 L170 400 Z\" fill=\"#202020\" /><path d=\"M180 450 L190 440 L200 450 Z\" fill=\"#202020\" /><path d=\"M220 420 L230 410 L240 420 Z\" fill=\"#202020\" /><path d=\"M300 480 L310 470 L320 480 Z\" fill=\"#202020\" /><path d=\"M700 420 L710 410 L720 420 Z\" fill=\"#202020\" /><path d=\"M150 1101 L160 1111 L170 1101 Z\" fill=\"#202020\" /><path d=\"M180 1051 L190 1061 L200 1051 Z\" fill=\"#202020\" /><path d=\"M220 1081 L230 1091 L240 1081 Z\" fill=\"#202020\" /><path d=\"M300 1021 L310 1031 L320 1021 Z\" fill=\"#202020\" /><path d=\"M700 1081 L710 1091 L720 1081 Z\" fill=\"#202020\" />"
+    }
+  ],
+  "analysis": {
+    "intro": "Paintscape mapped the reference into a paint-order SVG study so you can compare the source image and the generated structure side by side.",
+    "sections": [
+      {
+        "title": "First Wash",
+        "body": "Begin with atmospheric wash across the largest connected passages so the page establishes its broad atmosphere before any hard edges.",
+        "note": "The main transition line sits around the central band."
+      },
+      {
+        "title": "Structural Lock-In",
+        "body": "Use branch anchor for the biggest shapes once the wash has dried to a clean edge.",
+        "note": ""
+      },
+      {
+        "title": "Final Accents",
+        "body": "Save ink brown for the smallest marks, dry-brush textures, and the darkest value accents.",
+        "note": ""
+      }
+    ]
+  },
+  "pipeline": {
+    "draftsmanReady": false,
+    "painterReady": true,
+    "painterError": "",
+    "mode": "single-stage",
+    "prompt": {
+      "version": "direct-chat-v1",
+      "label": "Direct Chat JSON Layers",
+      "family": "single-stage-chat",
+      "source": "prompt-presets/direct-chat-v1.json",
+      "notes": "A near-verbatim version of the chat prompt that produced the strongest results, using the raw viewBox plus layers plus elements schema directly."
+    }
+  }
+}

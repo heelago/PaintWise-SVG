@@ -5,3 +5,6 @@ coverage/
 .env
 .env.local
 .paintscape-prompts.local.json
+_tmp_heic_test/
+batch-runs/
+algorithmic-painter-output-*/
